@@ -1,24 +1,47 @@
 package com.example.launchedeffect
 
-import androidx.test.platform.app.InstrumentationRegistry
+import androidx.compose.ui.test.assertExists
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.fetchSemanticsNodes
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
-
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-import org.junit.Assert.*
-
-/**
- * Instrumented test, which will execute on an Android device.
- *
- * See [testing documentation](http://d.android.com/tools/testing).
- */
 @RunWith(AndroidJUnit4::class)
 class ExampleInstrumentedTest {
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
+
     @Test
-    fun useAppContext() {
-        // Context of the app under test.
-        val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.example.launchedeffect", appContext.packageName)
+    fun launcherActivity_opensAndLoadsInitialUser() {
+        composeRule.onNodeWithTag("current_user_id")
+            .assertExists()
+
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Demo data loaded for user #101.")
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+        composeRule.onNodeWithText("Demo data loaded for user #101.")
+            .assertExists()
+    }
+
+    @Test
+    fun selectingAnotherUser_restartsEffectAndUpdatesResult() {
+        composeRule.onNodeWithTag("load_user_102").performClick()
+
+        composeRule.onNodeWithText("#102").assertExists()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Demo data loaded for user #102.")
+                .fetchSemanticsNodes()
+                .isNotEmpty()
+        }
+        composeRule.onNodeWithText("Demo data loaded for user #102.")
+            .assertExists()
     }
 }

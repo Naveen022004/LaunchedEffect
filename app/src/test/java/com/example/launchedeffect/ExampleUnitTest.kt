@@ -1,17 +1,22 @@
 package com.example.launchedeffect
 
+import org.junit.Assert.assertEquals
 import org.junit.Test
 
-import org.junit.Assert.*
-
-/**
- * Example local unit test, which will execute on the development machine (host).
- *
- * See [testing documentation](http://d.android.com/tools/testing).
- */
 class ExampleUnitTest {
     @Test
-    fun addition_isCorrect() {
-        assertEquals(4, 2 + 2)
+    fun demoUserResult_includesRequestedUserId() {
+        assertEquals(
+            "Demo data loaded for user #102.",
+            demoUserResult(102)
+        )
+    }
+
+    @Test
+    fun demoUserResult_supportsDifferentUserIds() {
+        assertEquals(
+            "Demo data loaded for user #101.",
+            demoUserResult(101)
+        )
     }
 }
