@@ -61,7 +61,7 @@ LaunchedEffect/
 
 ### Requirements
 
-- Android Studio with Android SDK Platform 35 installed.
+- Android Studio with Android SDK Platform 36 installed.
 - JDK 25 (the Gradle daemon JVM configured for this project).
 - An Android emulator or a physical Android device running Android 7.0/API 24 or newer.
 
